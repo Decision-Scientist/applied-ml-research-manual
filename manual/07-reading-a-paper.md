@@ -1,6 +1,6 @@
 # Reading a paper for method
 
-To learn what a defended claim looks like, take a published paper apart in the order this manual teaches: first the objective, then the graph, then the claims and their evidence. This chapter does that for two graph-learning papers and leaves a third as an exercise.
+To learn what a defended claim looks like, take a published paper apart in the order this manual teaches: first the objective, then the graph, then the claims and their evidence. This chapter does that for two graph-learning papers and leaves a third as an exercise. It ends with three checks for how far to trust a paper, and with what to add when you present one in seminar.
 
 The grades are per row, not per paper. An impressive idea and a well-defended claim are different things, and most papers have both full and empty rows.
 
@@ -13,6 +13,7 @@ The grades are per row, not per paper. An impressive idea and a well-defended cl
 5. **Grade each row:** full (evidence and controls), thin (evidence, weak controls), or empty (asserted).
 6. **List every component** the method introduces. Does each have a row?
 7. **Write the day-one ledger:** the objective and the table the authors would have needed before running anything. A finished paper hides the order of decisions, so this step is where you practise planning.
+8. **Check what the paper rests on, and place it yourself.** See [How far to trust a paper](#how-far-to-trust-a-paper) below.
 
 Read the appendix before calling anything missing.
 
@@ -131,11 +132,79 @@ The ledger:
 12. Does the title's claim match the scope of the evidence?
 13. Write the day-one ledger for this paper, with the objective above it.
 
-Compare your answers with a labmate's, or give them to the AI examiner in "mode: target".
+Trust and placement (see the next section):
+
+14. Pick the one cited claim that the paper's statement of the gap rests on most. Open the source and find the passage. Does it say what the paper says it says?
+15. Use "Cited by" on that source. Has a later paper tested or disputed it?
+16. Write one sentence of your own saying what this paper adds, without using its introduction.
+
+Compare your answers with a labmate's, or give them to the [AI examiner](09-ai-examiner.md) in "mode: reading".
+
+## How far to trust a paper
+
+The routine above grades a paper against its own evidence. It does not tell you whether the paper describes other work fairly, or whether its sources still stand. No reference can be trusted without conditions. Peer review is thin, and an introduction is written to make the contribution look new. Deciding how much to check, and where to stop, is a skill you are expected to pick up in graduate school. This section writes down a bounded version of it.
+
+### Trust claims, not papers
+
+The same paper can be reliable in its results tables and unreliable in its introduction. For each statement you want to use, ask what carries it.
+
+| The statement is carried by | How far to trust it |
+| --- | --- |
+| A table or figure in the paper, with controls and spread | As far as the grade of that row in your ledger |
+| A table with no spread, or numbers copied from other papers | As a lead to follow up, not as a result |
+| A citation | Only as far as the cited paper supports it |
+| The introduction or related-work section alone, such as "no prior method does X" | As the authors' positioning, not as a finding |
+| The venue, the track or the citation count | As a sign of how much scrutiny the paper has had. It tells you how carefully to read, not what to conclude |
+
+A much-cited paper has usually been criticized somewhere, and your job is to find that criticism. A new or little-cited paper has not, so you are its first critic.
+
+### Three checks, only for what your argument rests on
+
+Checking every reference never ends. Pick the claims whose failure would change your own design, comparison or conclusion. There are usually only a few per paper. For each one:
+
+1. **One step back.** Open the cited source and find the passage or table. Does it say what the paper says it says, with the same scope? If the source itself leans on a further citation for that point, follow it once more. Stop when the claim rests on a result you can inspect, or on an argument that is presented as an argument.
+2. **One step forward.** Find the source in Google Scholar or Semantic Scholar and open "Cited by". Search within the citing papers for words such as "revisit", "reassess", "fair comparison", "pitfalls" or "reproduce". A later paper may have qualified the result, and nothing in the paper you are reading will tell you.
+3. **Place the paper yourself.** Name the general method this paper adapts (for a graph paper, the version without a graph) and the best-known criticism of that method. Name one family of baselines that is absent. Then write one sentence of your own saying what this paper adds. If you can only repeat the paper's introduction, this step is not done.
+
+Then stop. One step back, one step forward and one sentence of your own, for a few claims, is enough for a seminar report or a related-work paragraph. Doubt has no natural end, and your own experiments need the time.
+
+**An example.** Ba and Caruana, "Do Deep Nets Really Need to be Deep?", NeurIPS 2014 ([arXiv:1312.6184](https://arxiv.org/abs/1312.6184)), trained shallow networks to mimic deep ones and reported accuracy close to the deep models. A paper that cites only this can write that depth is unnecessary. The forward step leads to Urban et al., "Do Deep Convolutional Nets Really Need to be Deep and Convolutional?", ICLR 2017 ([arXiv:1603.05691](https://arxiv.org/abs/1603.05691)). They report that on an image benchmark the student needed several convolutional layers, even when trained to mimic. The backward step finds something too: the image students in the 2014 paper kept one convolutional layer, which a one-line citation rarely mentions.
+
+### Signs you can check
+
+Each of these raises trust in a result, and each can be looked up:
+
+- The numbers in the abstract match the tables, and the tables agree with each other.
+- The spread over seeds or splits is reported.
+- The code is released, or another group has reproduced the result.
+- The referee reports are public. Some venues post them, for example on OpenReview.
+- Earlier versions exist, such as a first arXiv version. What changed between versions shows which parts of the story were open to revision.
+
+### Doing the checks with AI
+
+AI makes these checks far cheaper, on three conditions.
+
+- **Give it the full texts.** Attach the paper and the source, not your summary and not the abstracts. Ask it to quote the passage and name the table. Comparing two texts is something it does well.
+- **Treat what it finds by search as a lead.** The forward step needs a search, and an AI can miss papers or invent them. Open what it reports.
+- **Open the passage yourself** for the few claims your argument rests on. This is the "Open every paper you cite" item in [Working with AI](04-working-with-ai.md#installing-ai-output-in-your-own-head).
+
+The [AI examiner](09-ai-examiner.md) has a "mode: reading" that runs this section as a rehearsal.
+
+### What reading cannot catch
+
+These checks catch a source that is misrepresented and evidence that is weak. They do not catch data that is fabricated or simply wrong; only replication does. So they lower the risk of building on a bad reference. They cannot certify a good one.
+
+## When you present a paper
+
+A paper introduction in seminar is this chapter done aloud. Beyond the paper's own content, the audience needs three things from you.
+
+- **Why this paper.** Say where it was published (venue and track, or preprint only) and what your own research needs from it. Labs differ in which venues they accept for a paper introduction, so ask before you choose.
+- **Your own placement.** Give the result of check 3, not the paper's introduction or its related-work table. If the paper joins two fields, place it in the field your lab works in. In a graph lab that means saying which kind of graph it is, which family of graph method is used, and what the graph contributes (see [Why a graph?](03-why-a-graph.md)).
+- **The thin and empty rows.** Say which claims are weakly supported, and what you would ask the authors.
 
 ## How this chapter was made
 
-Examples 1 and 2 were graded from the full papers, appendices included, on 26 November 2026. The objective and graph sections were added on 1 December 2026 after re-reading the relevant passages. The links were checked on 3 December 2026. The grades are one reader's judgement against this manual's why questions, not a verdict on the papers' value. If you disagree with a grade, say which table changes it; that disagreement is the skill being trained.
+Examples 1 and 2 were graded from the full papers, appendices included, on 26 November 2026. The objective and graph sections were added on 1 December 2026 after re-reading the relevant passages. The links were checked on 3 December 2026. The sections on trusting and presenting a paper were added on 17 December 2026. Their example was checked against the full text of the 2014 paper and the abstract of the 2017 paper. The three checks are this manual's own summary of common practice, not a published standard. The grades are one reader's judgement against this manual's why questions, not a verdict on the papers' value. If you disagree with a grade, say which table changes it; that disagreement is the skill being trained.
 
 ---
 

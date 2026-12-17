@@ -1,6 +1,6 @@
 # Designing and Defending Applied ML Research
 
-Last revised: 3 December 2026. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+Last revised: 17 December 2026. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## What this is
 
@@ -42,9 +42,9 @@ The manual is a set of Markdown files in `manual/`. Read the first four once, ab
 | [Working with AI](manual/04-working-with-ai.md) | How to use AI heavily and still be able to answer "why" yourself | Once, and whenever AI did part of your work |
 | [Floor](manual/05-floor.md) | What a thesis must contain when time is short | A deadline is near and something has to be cut |
 | [Lookup manual](manual/06-lookup-manual.md) | One entry per question: how it is asked, weak and strong answers, what to run | You are stuck on one question, or you got a comment you could not answer |
-| [Reading a paper](manual/07-reading-a-paper.md) | Two published papers graded row by row, and one left as an exercise | You want to see a ledger in use, or you are reading a paper closely |
+| [Reading a paper](manual/07-reading-a-paper.md) | Two published papers graded row by row, one left as an exercise, and three checks for how far to trust a paper | You want to see a ledger in use, you are reading a paper closely, or you will present one |
 | [Commenter probes](manual/08-commenter-probes.md) | Questions anyone can ask without knowing your subfield | You are commenting on someone else's report |
-| [AI examiner](manual/09-ai-examiner.md) | A prompt that makes an AI question you before a human does | The evening before a seminar report or a defense |
+| [AI examiner](manual/09-ai-examiner.md) | A prompt that makes an AI question you before a human does, on your own work or on a paper you are reading | The evening before a seminar report, a paper introduction or a defense |
 | [Glossary](manual/10-glossary.md) | The manual's working words, one line each | A word is unfamiliar |
 | [Bibliography](manual/11-bibliography.md) | Free guides to ML research method and writing, in English and Japanese | You want to read further |
 
